@@ -46,6 +46,7 @@
         <li><a href="{{ route('quienes-somos') }}">Quiénes Somos</a></li>
         <li><a href="{{ route('home') }}#proyectos">Proyectos Ejecutados</a></li>
         <li><a href="{{ route('contactos') }}">Contacto y Ubicación</a></li>
+        <li><a href="{{ route('politica-privacidad') }}">Política de Privacidad</a></li>
       </ul>
     </div>
 
@@ -74,6 +75,9 @@
 
   <div class="container footer-bottom">
     <p>&copy; {{ date('Y') }} {{ $brand['name'] }}. Todos los derechos reservados.</p>
-    <p class="footer-standards">Ingeniería Ambiental &bull; Seguridad Industrial &bull; Normas NB &bull; NTS &bull; RASIM</p>
+    <p class="footer-standards">
+      Ingeniería Ambiental &bull; Seguridad Industrial &bull; Normas NB &bull; NTS &bull; RASIM &bull;
+      <a href="{{ route('politica-privacidad') }}" class="footer-legal-link">Política de Privacidad</a>
+    </p>
   </div>
 </footer>

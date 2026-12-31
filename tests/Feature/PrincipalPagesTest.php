@@ -18,7 +18,7 @@ class PrincipalPagesTest extends TestCase
         $response->assertSee('Capacitaciones Profesionales', false);
         $response->assertSee('Laboratorio y Monitoreos', false);
         $response->assertSee('Consultoría Ambiental y Ocupacional', false);
-        $response->assertSee('Recursos para Ingenieros', false);
+        $response->assertSee('Recursos Pachabol', false);
         $response->assertSee('AHK BOLIVIA LTDA.', false);
         $response->assertSee('EMPRESA METALÚRGICA VINTO', false);
         $response->assertSee('+200', false);
@@ -46,6 +46,18 @@ class PrincipalPagesTest extends TestCase
             ->assertStatus(200)
             ->assertSee('contacto@pachabol.com', false)
             ->assertSee('+591 62529911', false);
+
+        $this->get('/politica-de-privacidad')
+            ->assertStatus(200)
+            ->assertSee('POLÍTICA DE PRIVACIDAD - PACHABOL S.R.L.', false)
+            ->assertSee('Última actualización: 30 de diciembre de 2026', false)
+            ->assertSee('1. Responsable del tratamiento de datos', false)
+            ->assertSee('9. Contacto', false)
+            ->assertSee('contacto@pachabol.com', false)
+            ->assertSee('62529911', false);
+
+        $this->get('/politicas-de-privacidad')
+            ->assertRedirect('/politica-de-privacidad');
     }
 
     public function test_contact_form_validates_and_persists_submissions(): void

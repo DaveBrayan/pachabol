@@ -15,15 +15,15 @@
       <div class="hero-copy">
         <span class="eyebrow eyebrow--hero">
           <span class="eyebrow-dot" aria-hidden="true"></span>
-          Ingeniería Ambiental &bull; Seguridad Industrial &bull; Bolivia
+          {{ $hero['eyebrow'] ?? 'Ingeniería Ambiental • Seguridad Industrial • Bolivia' }}
         </span>
 
         <h1 class="hero-title hero-title--cinema">
-          Transformamos conocimiento técnico en <span class="text-gradient-lime">soluciones reales</span>
+          {{ $hero['title_prefix'] ?? 'Transformamos conocimiento técnico en' }} <span class="text-gradient-lime">{{ $hero['title_accent'] ?? 'soluciones reales' }}</span>
         </h1>
 
         <p class="hero-subtitle hero-subtitle--cinema">
-          Ingeniería ambiental, seguridad industrial, laboratorio metrológico y formación especializada para un entorno más seguro y sostenible en todo el país.
+          {{ $hero['subtitle'] ?? 'Ingeniería ambiental, seguridad industrial, laboratorio metrológico y formación especializada para un entorno más seguro y sostenible en todo el país.' }}
         </p>
 
         <div class="hero-actions">

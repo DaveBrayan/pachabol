@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\ContactSubmission;
+use App\Services\PrincipalCmsSyncService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -10,6 +11,11 @@ use Illuminate\View\View;
 
 class PrincipalController extends Controller
 {
+    public function __construct(
+        private PrincipalCmsSyncService $cmsSync
+    ) {
+    }
+
     /**
      * Render the main Pachabol corporate landing page.
      */
@@ -35,6 +41,17 @@ class PrincipalController extends Controller
     }
 
     /**
+     * Render the Politica de Privacidad page synced from PachaDash CMS.
+     */
+    public function politicaPrivacidad(): View
+    {
+        return view('politica-privacidad', array_merge(
+            $this->sharedData(),
+            ['privacy' => $this->cmsSync->getPrivacyData()]
+        ));
+    }
+
+    /**
      * Handle AJAX contact form submissions with server-side validation.
      */
     public function enviarContacto(Request $request): JsonResponse
@@ -44,7 +61,7 @@ class PrincipalController extends Controller
             'empresa' => ['nullable', 'string', 'max:140'],
             'email' => ['required', 'email', 'max:140'],
             'telefono' => ['required', 'string', 'min:6', 'max:40'],
-            'unidad' => ['required', 'string', 'in:Capacitaciones Profesionales,Laboratorio y Monitoreos,Consultoría Ambiental y Ocupacional,Recursos para Ingenieros,Consulta General'],
+            'unidad' => ['required', 'string', 'in:Capacitaciones Profesionales,Laboratorio y Monitoreos,Consultoría Ambiental y Ocupacional,Recursos Pachabol,Consulta General'],
             'ciudad' => ['nullable', 'string', 'max:80'],
             'mensaje' => ['required', 'string', 'min:10', 'max:2000'],
         ], [
@@ -89,19 +106,27 @@ class PrincipalController extends Controller
      */
     private function sharedData(): array
     {
+        $cms = $this->cmsSync->getPageContents();
+
         return [
             'brand' => [
-                'name' => 'Pachabol SRL',
+                'name' => $cms['priBrandName'] ?? 'Pachabol SRL',
                 'short_name' => 'Pachabol',
-                'tagline' => 'Transformamos conocimiento técnico en soluciones reales para un entorno más seguro y sostenible.',
-                'description' => 'Brindamos soluciones técnicas reales en ingeniería ambiental, seguridad industrial, salud ocupacional, capacitación especializada y monitoreo técnico conforme a normas NB, NTS y RASIM.',
-                'address' => 'Av. Raúl Salmón #26 Zona 12 de Octubre Edificio Victoria P. Baja Of. 7',
-                'city' => 'La Paz / El Alto, Bolivia',
-                'email' => 'contacto@pachabol.com',
-                'phone_display' => '+591 62529911',
-                'whatsapp_url' => 'https://api.whatsapp.com/send?phone=59162529911',
-                'facebook_url' => 'https://www.facebook.com/pachaconsultingbolivia',
-                'schedule' => 'Lunes a Viernes: 08:30 – 18:30',
+                'tagline' => $cms['priBrandTagline'] ?? 'Transformamos conocimiento técnico en soluciones reales para un entorno más seguro y sostenible.',
+                'description' => $cms['priBrandDescription'] ?? 'Brindamos soluciones técnicas reales en ingeniería ambiental, seguridad industrial, salud ocupacional, capacitación especializada y monitoreo técnico conforme a normas NB, NTS y RASIM.',
+                'address' => $cms['priBrandAddress'] ?? 'Av. Raúl Salmón #26 Zona 12 de Octubre Edificio Victoria P. Baja Of. 7',
+                'city' => $cms['priBrandCity'] ?? 'La Paz / El Alto, Bolivia',
+                'email' => $cms['priBrandEmail'] ?? 'contacto@pachabol.com',
+                'phone_display' => $cms['priBrandPhone'] ?? '+591 62529911',
+                'whatsapp_url' => $cms['priBrandWhatsapp'] ?? 'https://api.whatsapp.com/send?phone=59162529911',
+                'facebook_url' => $cms['priBrandFacebook'] ?? 'https://www.facebook.com/pachaconsultingbolivia',
+                'schedule' => $cms['priBrandSchedule'] ?? 'Lunes a Viernes: 08:30 – 18:30',
+            ],
+            'hero' => [
+                'eyebrow' => $cms['priHeroEyebrow'] ?? 'Ingeniería Ambiental · Seguridad Industrial · Bolivia',
+                'title_prefix' => $cms['priHeroTitlePrefix'] ?? 'Transformamos conocimiento técnico en',
+                'title_accent' => $cms['priHeroTitleAccent'] ?? 'soluciones reales',
+                'subtitle' => $cms['priHeroSubtitle'] ?? 'Ingeniería ambiental, seguridad industrial, laboratorio metrológico y formación especializada para un entorno más seguro y sostenible en todo el país.',
             ],
             'stats' => [
                 [
@@ -195,7 +220,7 @@ class PrincipalController extends Controller
                     'number' => '04',
                     'icon' => 'folder-kanban',
                     'badge' => 'Herramientas Digitales',
-                    'title' => 'Recursos para Ingenieros',
+                    'title' => 'Recursos Pachabol',
                     'subtitle' => 'Plantillas, guías y utilidades técnicas',
                     'description' => 'Biblioteca especializada de plantillas editables, matrices de evaluación técnica, normativa compilada y herramientas prácticas para optimizar el trabajo de ingenieros y responsables HSE.',
                     'highlights' => [
@@ -212,14 +237,14 @@ class PrincipalController extends Controller
                 ],
             ],
             'about' => [
-                'eyebrow' => '¿Quiénes somos?',
-                'title' => 'Impulsamos la gestión segura y sostenible en Bolivia',
-                'lead' => 'En Pachabol SRL acompañamos a empresas e instituciones con soluciones integrales que combinan ingeniería, medición científica, formación continua y estricto cumplimiento normativo.',
-                'description' => 'Más de 200 proyectos técnicos respaldan nuestra trayectoria en distintos departamentos de Bolivia, entregando informes objetivos, confiables y orientados a resultados medibles.',
+                'eyebrow' => $cms['priAboutEyebrow'] ?? '¿Quiénes somos?',
+                'title' => $cms['priAboutTitle'] ?? 'Impulsamos la gestión segura y sostenible en Bolivia',
+                'lead' => $cms['priAboutLead'] ?? 'En Pachabol SRL acompañamos a empresas e instituciones con soluciones integrales que combinan ingeniería, medición científica, formación continua y estricto cumplimiento normativo.',
+                'description' => $cms['priAboutDescription'] ?? 'Más de 200 proyectos técnicos respaldan nuestra trayectoria en distintos departamentos de Bolivia, entregando informes objetivos, confiables y orientados a resultados medibles.',
                 'mission_title' => 'Nuestra Misión',
-                'mission' => 'Promover la seguridad laboral, la sostenibilidad ambiental y el desarrollo profesional mediante capacitaciones especializadas, monitoreos técnicos y consultorías de alto impacto. Acompañamos a organizaciones y profesionales en el cumplimiento normativo y el fortalecimiento de su desempeño, mediante soluciones confiables, eficientes y orientadas al progreso continuo.',
+                'mission' => $cms['priAboutMission'] ?? 'Promover la seguridad laboral, la sostenibilidad ambiental y el desarrollo profesional mediante capacitaciones especializadas, monitoreos técnicos y consultorías de alto impacto. Acompañamos a organizaciones y profesionales en el cumplimiento normativo y el fortalecimiento de su desempeño, mediante soluciones confiables, eficientes y orientadas al progreso continuo.',
                 'vision_title' => 'Nuestra Visión',
-                'vision' => 'Consolidarnos como una empresa referente a nivel nacional en consultoría ambiental, seguridad industrial, monitoreo técnico y formación profesional, reconocida por su enfoque innovador, la calidad de su equipo humano, el respaldo de más de 200 proyectos ejecutados y el uso estratégico de herramientas digitales.',
+                'vision' => $cms['priAboutVision'] ?? 'Consolidarnos como una empresa referente a nivel nacional en consultoría ambiental, seguridad industrial, monitoreo técnico y formación profesional, reconocida por su enfoque innovador, la calidad de su equipo humano, el respaldo de más de 200 proyectos ejecutados y el uso estratégico de herramientas digitales.',
                 'values' => [
                     [
                         'icon' => 'award',

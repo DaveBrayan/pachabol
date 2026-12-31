@@ -98,7 +98,7 @@
                 <option value="Laboratorio y Monitoreos">Laboratorio y Monitoreos (PachaLab)</option>
                 <option value="Consultoría Ambiental y Ocupacional">Consultoría Ambiental y Ocupacional</option>
                 <option value="Capacitaciones Profesionales">Capacitaciones Profesionales</option>
-                <option value="Recursos para Ingenieros">Recursos para Ingenieros</option>
+                <option value="Recursos Pachabol">Recursos Pachabol</option>
                 <option value="Consulta General">Consulta General</option>
               </select>
             </div>
